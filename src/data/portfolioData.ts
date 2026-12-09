@@ -1,82 +1,177 @@
-import {
-  Cloud,
-  Monitor,
-} from 'lucide-react';
-import type { SkillCategory, ExperienceItem, CertificationItem, BgTheme } from '../types/index';
+export interface BgTheme {
+  id: string;
+  name: string;
+  mode: 'light' | 'dark';
+  bg: string;
+  panel: string;
+  border: string;
+  glowA: string;
+  glowB: string;
+  swatch: string;
+}
+
+export const BG_THEMES: BgTheme[] = [
+  {
+    id: 'daylight',
+    name: 'Azure Daylight',
+    mode: 'light',
+    bg: '#F4F8FC',
+    panel: 'rgba(255, 255, 255, 0.86)',
+    border: 'rgba(2, 132, 199, 0.18)',
+    glowA: 'rgba(14, 165, 233, 0.14)',
+    glowB: 'rgba(16, 185, 129, 0.10)',
+    swatch: '#F4F8FC',
+  },
+  {
+    id: 'cloud',
+    name: 'Pure Cloud',
+    mode: 'light',
+    bg: '#FAFBFD',
+    panel: 'rgba(255, 255, 255, 0.90)',
+    border: 'rgba(15, 23, 42, 0.12)',
+    glowA: 'rgba(56, 189, 248, 0.12)',
+    glowB: 'rgba(99, 102, 241, 0.08)',
+    swatch: '#FAFBFD',
+  },
+  {
+    id: 'mint',
+    name: 'Mint Telemetry',
+    mode: 'light',
+    bg: '#F2FBF8',
+    panel: 'rgba(255, 255, 255, 0.88)',
+    border: 'rgba(16, 185, 129, 0.20)',
+    glowA: 'rgba(16, 185, 129, 0.14)',
+    glowB: 'rgba(14, 165, 233, 0.10)',
+    swatch: '#F2FBF8',
+  },
+  {
+    id: 'indigo',
+    name: 'Midnight Indigo',
+    mode: 'dark',
+    bg: '#0B1026',
+    panel: 'rgba(18, 25, 56, 0.72)',
+    border: 'rgba(56, 189, 248, 0.20)',
+    glowA: 'rgba(14, 165, 233, 0.14)',
+    glowB: 'rgba(16, 185, 129, 0.10)',
+    swatch: '#0B1026',
+  },
+  {
+    id: 'obsidian',
+    name: 'Classic Obsidian',
+    mode: 'dark',
+    bg: '#060913',
+    panel: 'rgba(15, 23, 42, 0.70)',
+    border: 'rgba(56, 189, 248, 0.16)',
+    glowA: 'rgba(14, 165, 233, 0.12)',
+    glowB: 'rgba(16, 185, 129, 0.09)',
+    swatch: '#060913',
+  },
+];
+
+export interface SkillCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  filterKey: 'Cloud' | 'Networking' | 'Linux' | 'ITSM' | 'Remote' | 'Security';
+  iconName: 'cloud' | 'network' | 'terminal' | 'layers' | 'monitor' | 'shield';
+  accent: string;
+  spanClass: string;
+  skills: string[];
+}
+
+export interface ExperienceItem {
+  id: string;
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  status: 'ACTIVE' | 'COMPLETED';
+  tag: string;
+  tools: string[];
+  highlights: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  code: string;
+  featured: boolean;
+  description: string;
+}
+
+export interface ToastMessage {
+  id: number;
+  title: string;
+  description: string;
+  tone: 'cyan' | 'emerald' | 'amber';
+}
 
 export const PORTFOLIO_DATA = {
   identity: {
-    name: 'Sachin Bhatia',
+    name: 'SACHIN BHATIA',
+    displayName: 'Sachin Bhatia',
     headline: 'Cloud Support | Azure | NOC/L1 Support | Linux Networking Monitoring',
     location: 'Noida, Uttar Pradesh (Open to Relocation)',
     email: 'bhatiasachin964@gmail.com',
     phone: '+91 7988370862',
-    phoneMasked: '+91 79883 •••••',
     linkedin: 'https://linkedin.com/in/sachin-work',
     github: 'https://github.com/bhatiasachin964-dot',
     resumeUrl: '/Sachin-Bhatia-Cloud-L1-Support-Resume.pdf',
     summary:
       'Cloud Support Engineer with 2 years of L1 technical support on an enterprise live-broadcast platform: real-time monitoring, incident triage, DNS/DHCP and network troubleshooting, and clear escalation to L2 engineers. Microsoft Azure Administrator (AZ-104) certified, with working knowledge of Linux, Bash, Python and Git, and a cyber security background. Seeking Cloud Support, NOC / L1 or Azure support roles.',
   },
-
-  heroRoles: [
+  roles: [
     'Cloud Support Engineer (L1)',
     'Microsoft Azure Administrator (AZ-104)',
     'NOC & Live-Broadcast Monitoring',
     'Linux Networking & Security Specialist',
   ],
-
   heroStats: [
-    { label: 'L1 Cloud Ops', value: 2, suffix: ' Years', detail: 'Enterprise Broadcast' },
-    { label: 'Vendor Coordination', value: 50, suffix: '+', detail: 'Multi-Site Ops' },
-    { label: 'Cloud Verified', value: 104, prefix: 'AZ-', suffix: '', detail: 'Azure Certified' },
+    { value: 2, prefix: '', suffix: ' Yrs', label: 'L1 Ops', detail: 'Enterprise NOC' },
+    { value: 50, prefix: '', suffix: '+', label: 'Vendors', detail: 'Multi-Site Coord' },
+    { value: 104, prefix: 'AZ-', suffix: '', label: 'Certified', detail: 'Microsoft Azure' },
   ],
-
-  marqueeRowOne: [
-    { label: 'Microsoft Azure (AZ-104)', category: 'CLOUD' },
-    { label: 'Grafana', category: 'TELEMETRY' },
-    { label: 'Prometheus', category: 'METRICS' },
-    { label: 'Linux CLI', category: 'SYSTEMS' },
-    { label: 'TCP/IP', category: 'NETWORK' },
-    { label: 'DNS / DHCP', category: 'PROTOCOL' },
-    { label: 'Python', category: 'AUTOMATION' },
-    { label: 'Bash Scripting', category: 'SHELL' },
-    { label: 'Jira Service Desk', category: 'ITSM' },
-    { label: 'MITRE ATT&CK', category: 'THREAT' },
+  marqueeRow1: [
+    'Microsoft Azure (AZ-104)',
+    'Grafana',
+    'Prometheus',
+    'Linux CLI',
+    'TCP/IP',
+    'DNS / DHCP',
+    'Packet Capture',
+    'VPN & Routing',
   ],
-
-  marqueeRowTwo: [
-    { label: 'Nmap', category: 'RECON' },
-    { label: 'Burp Suite', category: 'APPSEC' },
-    { label: 'Packet Capture', category: 'DIAGNOSTICS' },
-    { label: 'Ubuntu / CentOS / RHEL', category: 'OS' },
-    { label: 'HTTP / HTTPS', category: 'L7' },
-    { label: 'Routing & Switching', category: 'INFRA' },
-    { label: 'SSH & VPN', category: 'ACCESS' },
-    { label: 'HubSpot', category: 'TICKETING' },
-    { label: 'OWASP Top 10', category: 'SECURITY' },
-    { label: 'Git & GitHub', category: 'VERSIONING' },
+  marqueeRow2: [
+    'Python',
+    'Bash Scripting',
+    'Jira Service Desk',
+    'HubSpot ITSM',
+    'MITRE ATT&CK',
+    'OWASP Top 10',
+    'Nmap',
+    'Burp Suite',
+    'Git & GitHub',
   ],
-
   skillCategories: [
     {
       id: 'cloud-monitoring',
-      filterKey: 'Cloud',
       title: 'Cloud & Monitoring',
-      subtitle: 'Telemetry, dashboards & Azure administration',
-      accent: '#0EA5E9',
+      subtitle: 'Azure administration, real-time telemetry & source control',
+      filterKey: 'Cloud',
       iconName: 'cloud',
-      spanClass: 'md:col-span-2 lg:col-span-2',
+      accent: '#0EA5E9',
+      spanClass: 'lg:col-span-3',
       skills: ['Microsoft Azure (AZ-104)', 'Grafana', 'Prometheus', 'Git', 'GitHub'],
     },
     {
       id: 'networking',
-      filterKey: 'Networking',
       title: 'Networking',
-      subtitle: 'Packet diagnostics, L3/L4 protocols & routing',
-      accent: '#38BDF8',
+      subtitle: 'Protocol diagnostics, latency triage & packet-level inspection',
+      filterKey: 'Networking',
       iconName: 'network',
-      spanClass: 'md:col-span-2 lg:col-span-2',
+      accent: '#38BDF8',
+      spanClass: 'lg:col-span-3',
       skills: [
         'TCP/IP',
         'DNS',
@@ -90,22 +185,22 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'linux-scripting',
-      filterKey: 'Linux',
       title: 'Linux & Scripting',
-      subtitle: 'Server administration, log parsing & automation',
-      accent: '#10B981',
+      subtitle: 'Enterprise Linux diagnostics, shell workflows & log parsing',
+      filterKey: 'Linux',
       iconName: 'terminal',
-      spanClass: 'md:col-span-1 lg:col-span-2',
+      accent: '#10B981',
+      spanClass: 'lg:col-span-2',
       skills: ['Ubuntu', 'CentOS', 'RHEL', 'Bash', 'Python', 'Linux CLI', 'Log Analysis'],
     },
     {
       id: 'operations-itsm',
-      filterKey: 'ITSM',
       title: 'Operations & ITSM',
-      subtitle: 'Incident triage, RCA & multi-vendor coordination',
-      accent: '#F59E0B',
+      subtitle: 'Structured incident lifecycle, RCA & vendor coordination',
+      filterKey: 'ITSM',
       iconName: 'layers',
-      spanClass: 'md:col-span-1 lg:col-span-2',
+      accent: '#F59E0B',
+      spanClass: 'lg:col-span-2',
       skills: [
         'Incident Management',
         'Root Cause Analysis (RCA)',
@@ -117,12 +212,12 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'remote-support',
-      filterKey: 'Remote',
       title: 'Remote Support',
-      subtitle: 'Secure L1 access & cross-site troubleshooting',
-      accent: '#38BDF8',
+      subtitle: 'Multi-channel L1 resolution across distributed endpoints',
+      filterKey: 'Remote',
       iconName: 'monitor',
-      spanClass: 'md:col-span-1 lg:col-span-2',
+      accent: '#38BDF8',
+      spanClass: 'lg:col-span-2',
       skills: [
         'RDP',
         'TeamViewer',
@@ -135,16 +230,15 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'security',
-      filterKey: 'Security',
       title: 'Security',
-      subtitle: 'Threat mapping, web assessments & recon',
-      accent: '#EF4444',
+      subtitle: 'Threat detection frameworks, vulnerability review & scanning',
+      filterKey: 'Security',
       iconName: 'shield',
-      spanClass: 'md:col-span-1 lg:col-span-2',
+      accent: '#EF4444',
+      spanClass: 'lg:col-span-6',
       skills: ['OWASP Top 10', 'Vulnerability Assessment', 'MITRE ATT&CK', 'Nmap'],
     },
   ] as SkillCategory[],
-
   experience: [
     {
       id: 'tvu-networks',
@@ -154,6 +248,16 @@ export const PORTFOLIO_DATA = {
       period: 'Sep 2024 – Present',
       status: 'ACTIVE',
       tag: 'LIVE BROADCAST NOC',
+      tools: [
+        'Grafana',
+        'Prometheus',
+        'Linux CLI',
+        'DNS / DHCP',
+        'Packet Capture',
+        'Jira Service Desk',
+        'HubSpot',
+        'RDP / SSH / VPN',
+      ],
       highlights: [
         'Monitor live video feeds and platform health with Grafana and Prometheus dashboards; detect issues early and escalate to L2 engineers with written incident reports.',
         'Diagnose packet loss, latency and protocol failures, including DNS and DHCP issues, using Linux CLI tools, packet capture and system logs.',
@@ -169,6 +273,7 @@ export const PORTFOLIO_DATA = {
       period: 'Apr – May 2024',
       status: 'COMPLETED',
       tag: 'APPSEC & IR SOPs',
+      tools: ['OWASP Top 10', 'Web App Assessment', 'Remediation Docs', 'Incident Response SOPs'],
       highlights: [
         'Assessed web applications against the OWASP Top 10; wrote remediation documents and incident response SOPs.',
       ],
@@ -181,24 +286,22 @@ export const PORTFOLIO_DATA = {
       period: 'Aug 2023',
       status: 'COMPLETED',
       tag: 'NETWORK & WEB AUDIT',
+      tools: ['Nmap', 'Burp Suite', 'Network Testing', 'Web App Audit'],
       highlights: [
         'Tested a lab environment, web applications and networks with Nmap and Burp Suite and delivered a findings report.',
       ],
     },
   ] as ExperienceItem[],
-
   featuredProject: {
     name: 'LogSentinel',
     subtitle: 'Linux SSH Log Monitoring & Threat Detection Tool',
     repoUrl: 'https://github.com/bhatiasachin964-dot/log-sentinel',
-    tags: ['Python', 'Linux', 'MITRE ATT&CK'],
-    mitreIds: ['T1110', 'T1078'],
-    bullets: [
+    tags: ['Python', 'Linux', 'MITRE ATT&CK', 'T1110', 'T1078', 'iptables'],
+    highlights: [
       'Built a Python tool that parses Linux SSH authentication logs to detect brute-force attacks, account compromise, root login attempts and username enumeration.',
       'Implemented sliding-window detection mapped to MITRE ATT&CK (T1110, T1078); generated severity-ranked JSON/CSV incident reports with firewall containment actions for high-risk IPs.',
     ],
   },
-
   certifications: [
     {
       id: 'az-104',
@@ -206,32 +309,28 @@ export const PORTFOLIO_DATA = {
       issuer: 'Microsoft',
       code: 'AZ-104',
       featured: true,
-      badgeText: 'PRIMARY CLOUD CREDENTIAL',
       description:
-        'Validated expertise in Azure identities & governance, virtual networking, storage, compute resources, and Azure Monitor observability.',
+        'Validated cloud operations across Azure identities, virtual networking, storage, compute monitoring, and governance.',
     },
     {
-      id: 'ehe-ec-council',
+      id: 'ehe',
       title: 'Ethical Hacking Essentials (EHE)',
       issuer: 'EC-Council',
-      code: 'EHE',
+      code: 'EC-COUNCIL',
       featured: false,
-      badgeText: 'SECURITY FUNDAMENTALS',
       description:
-        'Core defensive & offensive security concepts covering reconnaissance, network defense, threats, and vulnerability mitigation.',
+        'Foundational offensive security methodology, network reconnaissance, threat vectors, and defensive posture.',
     },
     {
-      id: 'imarticus-cyber',
+      id: 'imarticus',
       title: 'Cyber Security Training Certification',
       issuer: 'Imarticus Learning',
-      code: 'SEC-OPS',
+      code: 'CYBERSEC',
       featured: false,
-      badgeText: 'PRACTICAL TRAINING',
       description:
-        'Hands-on cyber security foundation focused on threat analysis, security monitoring, and incident response workflows.',
+        'Hands-on training in SOC workflows, network defense, vulnerability analysis, and incident triage.',
     },
   ] as CertificationItem[],
-
   education: {
     degree: 'B.Tech — Computer Science & Engineering (Cyber Security)',
     institution: 'PIET, Panipat, Haryana',
@@ -242,63 +341,28 @@ export const PORTFOLIO_DATA = {
 };
 
 export const NAV_ITEMS = [
-  { id: 'hero', label: 'Telemetry' },
+  { id: 'hero', label: 'Overview' },
   { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Operations' },
-  { id: 'logsentinel', label: 'LogSentinel' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'project', label: 'LogSentinel' },
   { id: 'credentials', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
 ];
 
-export const BG_THEMES: BgTheme[] = [
-  {
-    id: 'daylight',
-    name: 'Azure Daylight',
-    mode: 'light',
-    bg: '#F4F8FC',
-    panel: 'rgba(255, 255, 255, 0.88)',
-    swatch: '#E0F2FE',
-    glowA: 'rgba(14, 165, 233, 0.16)',
-    glowB: 'rgba(16, 185, 129, 0.12)',
-  },
-  {
-    id: 'cloud-white',
-    name: 'Pure Cloud',
-    mode: 'light',
-    bg: '#F8FAFC',
-    panel: 'rgba(255, 255, 255, 0.94)',
-    swatch: '#F1F5F9',
-    glowA: 'rgba(56, 189, 248, 0.14)',
-    glowB: 'rgba(99, 102, 241, 0.10)',
-  },
-  {
-    id: 'mint-ops',
-    name: 'Mint Telemetry',
-    mode: 'light',
-    bg: '#F0FDF9',
-    panel: 'rgba(255, 255, 255, 0.90)',
-    swatch: '#CCFBF1',
-    glowA: 'rgba(16, 185, 129, 0.15)',
-    glowB: 'rgba(14, 165, 233, 0.12)',
-  },
-  {
-    id: 'indigo',
-    name: 'Midnight Indigo',
-    mode: 'dark',
-    bg: '#0B1026',
-    panel: 'rgba(17, 25, 56, 0.84)',
-    swatch: '#1E2A5E',
-    glowA: 'rgba(56, 189, 248, 0.16)',
-    glowB: 'rgba(99, 102, 241, 0.18)',
-  },
-  {
-    id: 'obsidian',
-    name: 'Classic Obsidian',
-    mode: 'dark',
-    bg: '#060913',
-    panel: 'rgba(11, 17, 32, 0.88)',
-    swatch: '#0F172A',
-    glowA: 'rgba(14, 165, 233, 0.12)',
-    glowB: 'rgba(16, 185, 129, 0.10)',
-  },
+export const SKILL_FILTERS: Array<{
+  id: 'All' | 'Cloud' | 'Networking' | 'Linux' | 'ITSM' | 'Security';
+  label: string;
+}> = [
+  { id: 'All', label: 'All' },
+  { id: 'Cloud', label: 'Cloud' },
+  { id: 'Networking', label: 'Networking' },
+  { id: 'Linux', label: 'Linux' },
+  { id: 'ITSM', label: 'ITSM & Remote' },
+  { id: 'Security', label: 'Security' },
+];
+
+export const BOOT_LINES = [
+  '[OK] Mounting Live Telemetry & Prometheus Feeds...',
+  '[OK] Microsoft Azure AZ-104 Profile Verified',
+  '[OK] Loading NOC Operations Dashboard — Sachin Bhatia',
 ];

@@ -4,20 +4,22 @@ export interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
   spotlightColor?: string;
-  enableTilt?: boolean;
-  borderBeam?: boolean;
+  tilt?: boolean;
 }
 
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(56, 189, 248, 0.17)',
-  enableTilt = true,
-  borderBeam = false,
+  spotlightColor = 'rgba(14, 165, 233, 0.18)',
+  tilt = true,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const spotlightRef = useRef<HTMLDivElement | null>(null);
-  const [hovered, setHovered] = useState(false);
+  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
+    active: false,
+  });
+  const [transformStyle, setTransformStyle] = useState<string>('perspective(900px) rotateX(0deg) rotateY(0deg)');
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -25,59 +27,45 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    setSpot({ x, y, active: true });
 
-    if (spotlightRef.current) {
-      spotlightRef.current.style.background = `radial-gradient(360px circle at ${x}px ${y}px, ${spotlightColor}, transparent 75%)`;
-    }
-
-    if (enableTilt) {
-      const percentX = x / rect.width - 0.5;
-      const percentY = y / rect.height - 0.5;
-      const rotateY = (percentX * 7).toFixed(2);
-      const rotateX = (-percentY * 7).toFixed(2);
-      el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    if (tilt) {
+      const rx = -((y / rect.height) - 0.5) * 5;
+      const ry = ((x / rect.width) - 0.5) * 5;
+      setTransformStyle(
+        `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`
+      );
     }
   };
 
   const handleMouseLeave = () => {
-    setHovered(false);
-    if (cardRef.current && enableTilt) {
-      cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+    setSpot((prev) => ({ ...prev, active: false }));
+    if (tilt) {
+      setTransformStyle('perspective(900px) rotateX(0deg) rotateY(0deg)');
     }
   };
 
   return (
-    <div className="h-full">
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{
+        transform: transformStyle,
+        transition: 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+      }}
+      className={`glass-panel group relative overflow-hidden rounded-2xl ${className}`}
+    >
+      {/* Dynamic Cursor-Tracking Radial Spotlight */}
       <div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={handleMouseLeave}
-        className={`relative h-full overflow-hidden rounded-2xl transition-transform duration-200 ease-out will-change-transform ${
-          borderBeam ? 'p-[1.5px]' : 'border border-sky-400/15'
-        } ${className}`}
-      >
-        {/* Continuous Rotating Border Beam for AZ-104 & LogSentinel */}
-        {borderBeam && <div className="beam-spinner" aria-hidden="true" />}
-
-        <div
-          style={{ backgroundColor: 'var(--panel-bg)' }}
-          className={`relative h-full w-full overflow-hidden rounded-[15px] backdrop-blur-xl transition-colors duration-300 ${
-            borderBeam ? 'border border-sky-400/20' : ''
-          }`}
-        >
-          {/* Mouse-Tracking Radial Spotlight */}
-          <div
-            ref={spotlightRef}
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 z-0 transition-opacity duration-300 ${
-              hovered ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-
-          <div className="relative z-10 h-full">{children}</div>
-        </div>
-      </div>
+        aria-hidden="true"
+        style={{
+          opacity: spot.active ? 1 : 0,
+          background: `radial-gradient(380px circle at ${spot.x}px ${spot.y}px, ${spotlightColor}, transparent 70%)`,
+        }}
+        className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+      />
+      <div className="relative z-10 h-full">{children}</div>
     </div>
   );
 };
